@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>املاک رویال</title>
+<style>
+    body {
+        margin: 0;
+        font-family: sans-serif;
+        background-size: cover;
+        background-position: center;
+        transition: 0.5s;
+        color: white;
+    }
+
+    /* روز */
+    .day {
+        background-image: url("https://i.ibb.co/3FNv7Cg/city-day.jpg");
+    }
+
+    /* شب */
+    .night {
+        background-image: url("https://i.ibb.co/2dPjQqp/city-night.jpg");
+    }
+
+    .container {
+        backdrop-filter: blur(8px);
+        background: rgba(0,0,0,0.4);
+        margin: 20px;
+        padding: 20px;
+        border-radius: 15px;
+    }
+
+    .title {
+        text-align: center;
+        font-size: 35px;
+        font-weight: bold;
+        text-shadow: 0px 0px 8px #00f, 0px 0px 8px #0ff;
+    }
+
+    .btn {
+        background: #6a00ff;
+        color: white;
+        padding: 12px;
+        width: 100%;
+        margin-top: 10px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 17px;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #4c00b8;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 8px;
+        border-radius: 10px;
+        background: rgba(255,255,255,0.8);
+        border: none;
+    }
+
+    .ad {
+        background: rgba(255,255,255,0.15);
+        padding: 15px;
+        margin-top: 15px;
+        border-radius: 10px;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 20px;
+        opacity: 0.7;
+        font-size: 14px;
+    }
+
+    .contact-box a {
+        display: block;
+        background: #0099ff;
+        padding: 12px;
+        margin-top: 10px;
+        border-radius: 10px;
+        text-decoration: none;
+        color: white;
+        font-size: 17px;
+        transition: 0.3s;
+        text-align: center;
+    }
+
+    .contact-box a:hover {
+        background: #0077cc;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="title">املاک رویال</div>
+
+    <h3>➕ ثبت آگهی جدید</h3>
+
+    <input id="title" placeholder="عنوان ملک (مثلاً: واحد 90 متری)" />
+    <input id="price" placeholder="قیمت (تومان)" type="number" />
+    <input id="meter" placeholder="متراژ" type="number" />
+    <input id="rooms" placeholder="تعداد خواب" type="number" />
+    <input id="floor" placeholder="طبقه" type="number" />
+    <textarea id="desc" placeholder="توضیحات"></textarea>
+
+    <button class="btn" onclick="addAd()">ثبت آگهی</button>
+
+    <h3>📌 آگهی‌های موجود</h3>
+    <div id="ads"></div>
+
+    <h3>📞 ارتباط با مشاورین</h3>
+    <div class="contact-box">
+        <a href="tel:09031296131">سهیل سالاری - 09031296131</a>
+    </div>
+
+    <h3>👑 صاحب املاک / Owner</h3>
+    <div class="contact-box">
+        <a href="mailto:sinahesaraki20@gmail.com">ایمیل: sinahesaraki20@gmail.com</a>
+        <a href="tel:09307379445">تماس: 09307379445</a>
+    </div>
+
+    <div class="footer">Developer: Sina Hesaraki</div>
+</div>
+
+<script>
+    // تغییر تم روز/شب
+    function updateTheme() {
+        let hour = new Date().getHours();
+        if (hour >= 20 || hour < 7) {
+            document.body.classList.add("night");
+        } else {
+            document.body.classList.add("day");
+        }
+    }
+    updateTheme();
+
+    // ذخیره آگهی‌ها
+    function addAd() {
+        let ad = {
+            title: title.value,
+            price: price.value,
+            meter: meter.value,
+            rooms: rooms.value,
+            floor: floor.value,
+            desc: desc.value,
+            time: new Date().toLocaleString("fa-IR")
+        };
+
+        let list = JSON.parse(localStorage.getItem("ads") || "[]");
+        list.push(ad);
+        localStorage.setItem("ads", JSON.stringify(list));
+        loadAds();
+
+        alert("آگهی با موفقیت ثبت شد! 👍");
+    }
+
+    function loadAds() {
+        let list = JSON.parse(localStorage.getItem("ads") || "[]");
+        ads.innerHTML = "";
+        list.forEach(a => {
+            ads.innerHTML += `
+                <div class='ad'>
+                    <b>${a.title}</b><br>
+                    💰 قیمت: ${a.price}<br>
+                    📏 متراژ: ${a.meter}<br>
+                    🛏 خواب: ${a.rooms}<br>
+                    🏢 طبقه: ${a.floor}<br>
+                    📝 ${a.desc}<br>
+                    <small>⏱ ${a.time}</small>
+                </div>
+            `;
+        });
+    }
+
+    loadAds();
+</script>
+
+</body>
+</html>
